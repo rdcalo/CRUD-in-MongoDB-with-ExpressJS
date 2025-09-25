@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <title>Edit Employee</title>
+    <link rel='stylesheet' href='/stylesheets/style.css' />
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  </head>
+  <body>
+    <div class="container">
+      <h3><a href="/employees">← Back to Employee List</a></h3>
+      <h1>Edit Employee</h1>
+      
+      <% if (typeof error !== 'undefined') { %>
+        <div class="error-messages">
+          <ul>
+            <li><%= error %></li>
+          </ul>
+        </div>
+      <% } %>
+      
+      <form action="/employees/update/<%= employee._id%>" method="post" id="editEmployeeForm">
+        <table>
+          <tbody>
+            <tr>
+              <td>Name *</td>
+              <td>
+                <input 
+                  type="text" 
+                  name="name" 
+                  id="name"
+                  required 
+                  placeholder="Enter employee name"
+                  value="<%= employee.name %>" 
+                />
+              </td>
+            </tr>
+            <tr>
+              <td>Address *</td>
+              <td>
+                <textarea 
+                  name="address" 
+                  id="address"
+                  required 
+                  placeholder="Enter employee address"
+                ><%= employee.address %></textarea>
+              </td>
+            </tr>
+            <tr>
+              <td>Position *</td>
+              <td>
+                <input 
+                  type="text" 
+                  name="position" 
+                  id="position"
+                  required 
+                  placeholder="Enter job position"
+                  value="<%= employee.position %>" 
+                />
+              </td>
+            </tr>
+            <tr>
+              <td>Salary *</td>
+              <td>
+                <input 
+                  type="number" 
+                  name="salary" 
+                  id="salary"
+                  required 
+                  min="0"
+                  step="0.01"
+                  placeholder="Enter salary amount"
+                  value="<%= employee.salary %>" 
+                />
+              </td>
+            </tr>
+            <tr>
+              <td colspan="2">
+                <button type="submit">Update Employee</button>
+              </td>
+            </tr>
+          </tbody>
+        </table>
+      </form>
+    </div>
+
+    <script>
+      document.getElementById('editEmployeeForm').addEventListener('submit', function(e) {
+        const name = document.getElementById('name').value.trim();
+        const address = document.getElementById('address').value.trim();
+        const position = document.getElementById('position').value.trim();
+        const salary = parseFloat(document.getElementById('salary').value);
+        
+        let errors = [];
+        
+        if (!name) {
+          errors.push('Name is required');
+        }
+        
+        if (!address) {
+          errors.push('Address is required');
+        }
+        
+        if (!position) {
+          errors.push('Position is required');
+        }
+        
+        if (!salary && salary !== 0) {
+          errors.push('Salary is required');
+        } else if (salary < 0) {
+          errors.push('Salary cannot be negative');
+        }
+        
+        if (errors.length > 0) {
+          e.preventDefault();
+          alert('Please fix the following errors:\n• ' + errors.join('\n• '));
+          return false;
+        }
+      });
+    </script>
+  </body>
+</html>

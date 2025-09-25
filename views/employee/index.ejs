@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <title>Employee Management System</title>
+    <link rel='stylesheet' href='/stylesheets/style.css' />
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  </head>
+  <body>
+    <div class="container">
+      <h3><a href="/employees/create">+ Create New Employee</a></h3>
+      <h1>Employee Management</h1>
+      
+      <% if(employees.length > 0) { %>
+        <div class="employee-table">
+          <table>
+            <thead>
+              <tr>
+                <th>Employee Name</th>
+                <th>Position</th>
+                <th>Salary</th>
+              </tr>
+            </thead>
+            <tbody>
+              <% for(var i = 0; i < employees.length; i++) { %>
+                <tr>
+                  <td>
+                    <a href="/employees/show/<%= employees[i]._id%>">
+                      <%= employees[i].name %>
+                    </a>
+                  </td>
+                  <td><%= employees[i].position %></td>
+                  <td>$<%= employees[i].salary.toLocaleString() %>/year</td>
+                </tr>
+              <% } %>
+            </tbody>
+          </table>
+        </div>
+      <% } else { %>
+        <div class="empty-state">
+          <p>No employees found in the system.</p>
+          <p>Start by creating your first employee!</p>
+        </div>
+      <% } %>
+    </div>
+  </body>
+</html>
